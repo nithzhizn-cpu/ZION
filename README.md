@@ -9,8 +9,9 @@
 [![Security](https://img.shields.io/badge/security-verify%20keys-success)](SECURITY.md)
 [![Website](https://img.shields.io/badge/website-zionmessenger.org-111827)](https://zionmessenger.org/)
 
-| [Project website](https://zionmessenger.org/) | [Architecture](ARCHITECTURE.md) | [Roadmap](ROADMAP.md) | [Security](SECURITY.md) |
+| [Project website](https://zionmessenger.org/) | [Architecture](ARCHITECTURE.md) | [Demo](DEMO.md) | [SDK](SDK.md) |
 |---|---|---|---|
+| [Verification](VALIDATION.md) | [Roadmap](ROADMAP.md) | [Security](SECURITY.md) | [Changelog](CHANGELOG.md) |
 
 > Trust no server. Verify keys. Own your identity.
 
@@ -73,11 +74,24 @@ ZION UPL's documented development core uses Curve25519-based identity and key ag
 
 Public broadcast channels are not equivalent to private end-to-end encrypted chats. Relays and network providers may observe connection metadata. See [SECURITY.md](SECURITY.md) for the threat model and reporting guidance.
 
+## Explore the project
+
+| For | Start here |
+|---|---|
+| Users and prospective partners | [Demonstration guide](DEMO.md): what the offline and reconnection experience is intended to show |
+| Developers | [UPL SDK direction](SDK.md): proposed integration contract and a first iOS pilot |
+| Technical reviewers | [Verification matrix](VALIDATION.md): release-specific evidence and acceptance criteria |
+| Contributors | [Feedback and collaboration](CONTRIBUTING.md): non-sensitive feedback and private security reporting |
+
+Build 530 has not yet been verified for the public evidence pack. No release-specific test results, media, SDK artifact or security certification are implied by this documentation.
+
 ## Documentation and contributions
 
 - [Architecture and packet lifecycle](ARCHITECTURE.md)
 - [Development roadmap and validation](ROADMAP.md)
 - [Security boundaries and responsible disclosure](SECURITY.md)
+- [Public documentation changes](CHANGELOG.md)
+- [Developer and business inquiries](CONTRIBUTING.md)
 
 This public repository contains project documentation and selected public materials. It is not a complete distribution of the messenger application or the UPL implementation. Review license terms for separately distributed code before reuse.
 
@@ -92,3 +106,5 @@ Constructive feedback, reproducible bug reports and protocol review are welcome.
 До напрямів розвитку входять Ghost Browser, маршрутизація через Tor (.onion) та постквантова криптографія (PQC). Проєкт перебуває в активній розробці. Підтримка Bluetooth, багатохопової mesh-мережі, фонової доставки та постквантового захисту потребує окремої перевірки для кожної версії. Публічний репозиторій описує архітектуру та напрям розвитку, а не поширює повний вихідний код застосунку.
 
 **ZION Blackout · Private by design. Verify keys.**
+
+[Сценарій демо](DEMO.md) · [Матриця перевірок](VALIDATION.md) · [SDK і партнерство](SDK.md) · [Журнал змін](CHANGELOG.md)
