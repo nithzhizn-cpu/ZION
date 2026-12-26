@@ -1,8 +1,8 @@
-# ZION UPL architecture
+# ZION Blackout architecture · UPL
 
 Last reviewed: 26 December 2026.
 
-ZION separates the user interface, identity and message protection from underlying delivery transports. UPL stands for Universal Packet Layer. This document is a high-level description of the design and documented development core, not a wire-format specification or independently validated security proof.
+ZION Blackout separates the user interface, identity and message protection from underlying delivery transports. UPL stands for Universal Packet Layer. This document is a high-level description of the design and documented development core, not a wire-format specification or independently validated security proof.
 
 ## Layers
 
@@ -45,8 +45,12 @@ An offline message can only reach a recipient if there is a usable communication
 
 Private messages and files are designed around verified recipient identities and authenticated encryption. Public rooms, directories and broadcast may have different visibility and trust assumptions. Applications must not label public messages as private E2EE or silently fall back to an unauthenticated path.
 
+## Browser and onion network boundary
+
+Ghost Browser is a separate client component for privacy-oriented web browsing. Tor transport for browsing and onion services is distinct from UPL message protection. A successful Tor connection is not evidence that all client or device traffic uses Tor; verify routing and fail-closed behavior for each supported release. The browser does not inherit PQC properties merely by sharing an application with the messenger.
+
 ## Cryptographic development boundary
 
-The documented UPL core uses classical Curve25519 family primitives, HKDF-SHA256, AES-256-GCM and ratcheted keys. This is a design summary only. Algorithm selection alone does not establish security of the complete protocol. Hybrid post-quantum key exchange and post-quantum signatures remain a separately validated roadmap track.
+The documented UPL core uses classical Curve25519 family primitives, HKDF-SHA256, AES-256-GCM and ratcheted keys. This is a design summary only. Algorithm selection alone does not establish security of the complete protocol. PQC is a separate, newer-client development area. The documented UPL core description does not establish which post-quantum algorithms or hybrid exchanges are enabled in a particular client release; validate them separately.
 
 See [Security](SECURITY.md) and [Roadmap](ROADMAP.md).
