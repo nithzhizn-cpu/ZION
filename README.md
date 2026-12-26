@@ -39,7 +39,7 @@ The following describes the development implementation and roadmap, not a claim 
 | Server relay and nearby Wi-Fi/Bluetooth transports | Development adapters; physical-device and background behavior require validation |
 | Mesh, alternative paths and packet recovery | Experimental development; multi-hop reliability requires broader testing |
 | iOS client | Native application development and testing |
-| Web client | [Project website](https://zionmessenger.org/) |
+| Project website | [Project landing page](https://zionmessenger.org/); web chat is closed |
 | Desktop and Android | Earlier desktop/local-agent work and cross-platform development; platform parity is not yet established |
 | Groups, rooms, Blackout, nearby sharing and collaboration features | Client development tracks; availability varies by build |
 | Ghost Browser and onion browsing | Tor-oriented browser development; routing and .onion access require platform- and build-specific validation |
