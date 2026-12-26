@@ -1,4 +1,4 @@
-# ZION roadmap
+# ZION Blackout roadmap
 
 Last reviewed: 26 December 2026. Development status, not promised release dates.
 
@@ -15,7 +15,8 @@ Last reviewed: 26 December 2026. Development status, not promised release dates.
 - Personal/self-hosted relay options and reliable multi-hop transport.
 - ZION Touch, Nearby, Identity and shared collaboration surfaces.
 - Desktop/local-agent architecture and cross-platform client parity.
-- Hybrid post-quantum key establishment and post-quantum signatures, with a migration design and independent review.
+- Ghost Browser and onion service support, with platform-specific Tor route and fail-closed validation.
+- PQC development, including validation of hybrid post-quantum key establishment and any post-quantum signatures enabled in newer clients, with migration design and independent review.
 
 These are roadmap targets or experimental development areas, not claims of availability in a particular App Store build.
 
