@@ -1,10 +1,10 @@
-# ZION security policy and threat model
+# ZION Blackout security policy and threat model
 
 Last reviewed: 26 December 2026.
 
 ## Scope
 
-ZION is an actively developed communication project. This public repository provides design and project documentation; it is not a complete, independently audited application or protocol release. Do not rely on an experimental build for high-risk communications without your own assessment and a verified security review.
+ZION Blackout is an actively developed communication project. This public repository provides design and project documentation; it is not a complete, independently audited application or protocol release. Do not rely on an experimental build for high-risk communications without your own assessment and a verified security review.
 
 ## Design goals
 
@@ -20,7 +20,8 @@ ZION is an actively developed communication project. This public repository prov
 - No universal offline availability: devices, permissions, range and operating-system background restrictions affect delivery.
 - No identical privacy guarantees for public channels, directories and private chats.
 - No protection against every compromised endpoint, physical access, malicious participant or software vulnerability.
-- No claim of independently audited or fully post-quantum security. The documented UPL development implementation currently uses classical cryptography; hybrid PQC must be implemented and validated for the particular release before being advertised as such.
+- No claim of independently audited or fully post-quantum security. The documented UPL development implementation currently uses classical cryptography; the PQC scope of newer clients must be verified for each particular release before a post-quantum security claim is made.
+- No claim that Tor browser routing covers all application/device traffic, guarantees anonymity or provides the same protections as Tor Browser; onion access and PQC messaging must be assessed separately.
 
 ## Verify contacts
 
