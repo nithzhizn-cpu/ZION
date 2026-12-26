@@ -1,4 +1,6 @@
-# ZION · Universal Packet Layer (UPL)
+# ZION Blackout
+
+**Universal Packet Layer (UPL) · Messenger · Ghost Browser**
 
 **Private communication. Even when connectivity is limited.**
 
@@ -12,17 +14,17 @@
 
 > Trust no server. Verify keys. Own your identity.
 
-ZION is a Ukrainian-developed privacy-focused communication project. **ZION UPL (Universal Packet Layer)** is its transport-independent packet layer, designed to move authenticated, encrypted messages between verified contacts over available network paths without changing the underlying message format.
+ZION Blackout is a Ukrainian-developed privacy-focused communication project. **ZION UPL (Universal Packet Layer)** is its transport-independent packet layer, designed to move authenticated, encrypted messages between verified contacts over available network paths without changing the underlying message format.
 
 The project began with a web interface and a Linux-first local-agent concept. Its current direction includes native mobile communication, resilient delivery and a shared core for multiple platforms.
 
-## What makes ZION different
+## What makes ZION Blackout different
 
 - **Identity under user control:** cryptographic identities and contact verification rather than trusting a display name alone.
 - **Transport-independent communication:** one packet model for online relays, nearby Wi-Fi and Bluetooth, with local-network and mesh-oriented development.
 - **Resilient delivery:** encrypted queues, delivery receipts, retry and transfer recovery when connectivity returns.
 - **Local-first privacy:** encryption of private message payloads and protected local storage, with clear boundaries between private conversations and public channels.
-- **Crypto agility:** a design intended to support future cryptographic upgrades, including hybrid post-quantum protection.
+- **Crypto agility:** a design intended to support cryptographic upgrades, including post-quantum cryptography (PQC).
 
 ## Development status · December 2026
 
@@ -39,13 +41,14 @@ The following describes the development implementation and roadmap, not a claim 
 | Web client | [Project website](https://zionmessenger.org/) |
 | Desktop and Android | Earlier desktop/local-agent work and cross-platform development; platform parity is not yet established |
 | Groups, rooms, Blackout, nearby sharing and collaboration features | Client development tracks; availability varies by build |
-| Hybrid ML-KEM and post-quantum signatures | Roadmap; the documented UPL core currently uses classical cryptographic primitives |
+| Ghost Browser and onion browsing | Tor-oriented browser development; routing and .onion access require platform- and build-specific validation |
+| Post-quantum cryptography (PQC) | Reported in newer client development; algorithms, enabled exchanges and coverage require build-specific verification. The documented UPL core uses classical cryptographic primitives |
 
 ## How UPL fits together
 
 ```mermaid
 flowchart LR
-  A[ZION client] --> B[Identity and verified contacts]
+  A[ZION Blackout client] --> B[Identity and verified contacts]
   B --> C[UPL message protection]
   C --> D[Encrypted delivery queue]
   D --> E{Available transport}
@@ -60,9 +63,13 @@ flowchart LR
 
 The diagram is a conceptual architecture, not a promise that all paths interoperate today. Sending without internet requires a working local connection or a suitable relay path; it is not guaranteed in all conditions.
 
+## Ghost Browser and Tor
+
+Ghost Browser is the project’s privacy-oriented browsing component. Its Tor integration is intended to separate browsing routes from ordinary direct networking and support onion services where the client and Tor connection permit. Tor routing, successful .onion access and end-to-end message encryption are distinct properties. This description does not establish full-device routing or parity with Tor Browser.
+
 ## Security and transparency
 
-ZION UPL's documented development core uses Curve25519-based identity and key agreement, authenticated encryption and replay/expiry protections. It is not a certified, independently audited or fully post-quantum protocol. Hybrid key exchange is a separate development goal, and implementation or platform claims must be validated for the specific build.
+ZION UPL's documented development core uses Curve25519-based identity and key agreement, authenticated encryption and replay/expiry protections. It is not a certified, independently audited or fully post-quantum protocol. PQC is a separate cryptographic development area; claims about hybrid key exchange or post-quantum signatures must be validated for the specific build. PQC messaging does not by itself make Tor browsing post-quantum secure.
 
 Public broadcast channels are not equivalent to private end-to-end encrypted chats. Relays and network providers may observe connection metadata. See [SECURITY.md](SECURITY.md) for the threat model and reporting guidance.
 
@@ -80,8 +87,8 @@ Constructive feedback, reproducible bug reports and protocol review are welcome.
 
 ### Українською
 
-**ZION UPL — універсальний транспортний рівень ZION Messenger.** Мета проєкту — захищені повідомлення з локальним керуванням ідентичністю, передаванням через доступні маршрути та відновленням доставки після втрати з'єднання.
+**ZION Blackout — проєкт приватної комунікації на основі універсального транспортного рівня ZION UPL.** Мета проєкту — захищені повідомлення з локальним керуванням ідентичністю, передаванням через доступні маршрути та відновленням доставки після втрати з'єднання.
 
-Проєкт перебуває в активній розробці. Підтримка Bluetooth, багатохопової mesh-мережі, фонової доставки та постквантового захисту потребує окремої перевірки для кожної версії. Публічний репозиторій описує архітектуру та напрям розвитку, а не поширює повний вихідний код застосунку.
+До напрямів розвитку входять Ghost Browser, маршрутизація через Tor (.onion) та постквантова криптографія (PQC). Проєкт перебуває в активній розробці. Підтримка Bluetooth, багатохопової mesh-мережі, фонової доставки та постквантового захисту потребує окремої перевірки для кожної версії. Публічний репозиторій описує архітектуру та напрям розвитку, а не поширює повний вихідний код застосунку.
 
-**ZION · Private by design. Verify keys.**
+**ZION Blackout · Private by design. Verify keys.**
