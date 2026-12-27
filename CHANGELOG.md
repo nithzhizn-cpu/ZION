@@ -2,6 +2,13 @@
 
 This changelog records public documentation changes, not native app releases. A client build number is not a release tag in this repository.
 
+## 2026-12-27 · Приватність і безпека / Privacy and security
+
+- Додано [посилання на політику](PRIVACY.md) та [приватний канал повідомлень про вразливості](SECURITY.md). Описано відмінності між захистом голосу, чатів і маршруту.
+- Added bilingual privacy links and reporting instructions. Documented separate chat, voice and routing properties.
+- [Перевірки 531](VALIDATION.md#uk) наведено окремо від попередніх критеріїв і майбутніх тестів.
+- [Internal 531 results](VALIDATION.md#en) are separate from the historical 530 matrix and outstanding tests.
+
 ## 2026-12-26 · Public showcase
 
 - Added [developer SDK direction](SDK.md), a constrained first integration pilot and commercial-model outline.
@@ -18,6 +25,6 @@ This changelog records public documentation changes, not native app releases. A 
 
 ## Native-client releases
 
-Release notes, screenshots, benchmarks and audit evidence require the exact approved build and an evidence review. Build 530 is not being presented as a verified public binary release here.
+Review release-specific evidence and remove identifying information before publishing it. Build 530 is not being presented as a verified public binary release here.
 
 [Home](README.md) · [Roadmap](ROADMAP.md)

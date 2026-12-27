@@ -1,6 +1,20 @@
 # ZION Blackout roadmap
 
-Last reviewed: 26 December 2026. Development status, not promised release dates.
+Reviewed 27 December 2026. The phase labels are planning identifiers. For current client evidence, see [build 531](VALIDATION.md#en).
+
+## План розвитку
+
+Позначення етапів у таблиці стосуються планування. Результати конкретних версій дивіться у [перевірках 531](VALIDATION.md#uk).
+
+- Повторити фізичні тести після зміни мережі та перезапуску. Окремо перевірити Bluetooth, передачу через кілька пристроїв, роботу у фоні й витрату заряду.
+- Перевірити перенесення реального дзвінка з третім пристроєм та доступ пов’язаного Mac після відкликання.
+- Окремо перевірити маршрути Ghost Browser та Onion Direct, поведінку черги за відсутності дозволеного маршруту й узгодження гібридного сеансу.
+- Продовжити розвиток кімнат, локальних функцій, спільного ядра, Android і сумісності між платформами. Дати релізів не визначено.
+- Перед публікацією матеріалів перевірити їх на наявність чутливих даних. Для незалежної оцінки потрібен окремий аудит.
+
+## Development plan
+
+Priorities after 531 include a live three-device handoff, physical Wi-Fi to cellular transition during a transfer, linked-device revocation and separate Onion Direct checks.
 
 | Phase | Main focus | Validation before release |
 |---|---|---|

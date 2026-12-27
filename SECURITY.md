@@ -1,36 +1,57 @@
-# ZION Blackout security policy and threat model
+# ZION Blackout · Безпека / Security policy
 
-Last reviewed: 26 December 2026.
+[Українська](#uk) · [English](#en) · [Приватність / Privacy](PRIVACY.md) · [Перевірки / Validation](VALIDATION.md)
 
-## Scope
+<a id="uk"></a>
+## Українською
 
-ZION Blackout is an actively developed communication project. This public repository provides design and project documentation; it is not a complete, independently audited application or protocol release. Do not rely on an experimental build for high-risk communications without your own assessment and a verified security review.
+Оновлено 27 грудня 2026 року.
 
-## Design goals
+### Як надіслати звіт приватно
 
-- Protect private message and file contents in transit and in local storage.
-- Bind private conversations to verified cryptographic contact identities.
-- Authenticate packets and reject invalid, expired or replayed messages.
-- Keep cryptographic protection separate from transport choice.
-- Fail safely when identity or message protection cannot be verified.
+1. Напишіть на [zionpi@icloud.com](mailto:zionpi@icloud.com?subject=ZION%20security) з темою **ZION security**. Якщо для репозиторію доступна [приватна форма GitHub](https://github.com/nithzhizn-cpu/ZION/security/advisories), можна скористатися кнопкою **Report a vulnerability**. Не залишайте технічні деталі в публічних Issues.
+2. Укажіть компонент, платформу, версію ОС, версію ZION і номер збірки. Опишіть вплив, очікувану й фактичну поведінку та безпечні кроки відтворення на вигаданих даних.
+3. Не надсилайте паролів, приватних ключів, кодів прив’язки, токенів, вмісту чатів, необроблених журналів або резервних копій. Звичайна електронна пошта працює поза ZION. Для чутливих матеріалів спершу узгодьте канал передачі.
 
-## What the design does not guarantee
+Використовуйте власні тестові пристрої й окреме середовище або отримайте явний дозвіл власника. Не взаємодійте з чужими обліковими записами чи робочою інфраструктурою без дозволу. Будь ласка, узгодьте розкриття деталей, щоб команда могла перевірити звіт і підготувати виправлення.
 
-- No absolute anonymity or absence of metadata: network operators and relays may observe connections, timing or traffic volume.
-- No universal offline availability: devices, permissions, range and operating-system background restrictions affect delivery.
-- No identical privacy guarantees for public channels, directories and private chats.
-- No protection against every compromised endpoint, physical access, malicious participant or software vulnerability.
-- No claim of independently audited or fully post-quantum security. The documented UPL development implementation currently uses classical cryptography; the PQC scope of newer clients must be verified for each particular release before a post-quantum security claim is made.
-- No claim that Tor browser routing covers all application/device traffic, guarantees anonymity or provides the same protections as Tor Browser; onion access and PQC messaging must be assessed separately.
+### Версії та компоненти
 
-## Verify contacts
+У цьому перегляді описано iOS і macOS **5.18.0 (531)**, пов’язані пристрої, UPL, реле повідомлень і дзвінків, браузер та публічний сайт. Для попередніх збірок також указуйте точний номер і чи відтворюється проблема в останній доступній версії. Опис перевірки не встановлює строків підтримки старих гілок чи гарантованого часу відповіді.
 
-Verify contact fingerprints or identity information through a separate trusted channel. A familiar display name, public directory entry or successful transport connection is not sufficient proof of identity.
+### Межі захисту
 
-## Reporting a vulnerability
+- Звірте відбиток ключа незалежним каналом. Якщо ключ несподівано змінився, повторіть перевірку перед обміном чутливими даними. Нік і наявність з’єднання самі по собі не підтверджують особу.
+- Клієнт перевіряє автентичність пакетів, строк дії та повтори. У сумісному сеансі можливий гібридний обмін ключами X25519 і ML-KEM-512. Перевіряйте фактичний стан у «Паспорті захисту». Голос має окремі ключі. Цей статус не підтверджує постквантового захисту аудіо, браузера чи всього протоколу.
+- Хостинг і мережеві оператори можуть спостерігати метадані. Tor не гарантує анонімності. Служби Apple й локальні з’єднання працюють поза маршрутом Tor у ZION. Звичайний автоматичний режим допускає реле, коли це дозволено налаштуваннями.
+- Доступність залежить від мережі, дозволів і фонових обмежень ОС. Публічний каталог і публікації для спільноти мають іншу видимість, ніж приватний чат. Компрометація пристрою, доступ до пов’язаного Mac або дії співрозмовника можуть розкрити дані.
+- Публічні матеріали не містять повного коду застосунку. Внутрішні тести не засвідчують незалежного аудиту. Для ситуацій із високим ризиком оцініть конкретну збірку та її обмеження з незалежним фахівцем.
 
-Please report suspected vulnerabilities privately through GitHub's **Security → Report a vulnerability** option if it is available for this repository. If private reporting is unavailable, use an official project contact method if provided; avoid posting sensitive proof-of-concept details, keys, credentials or personal data in public issues.
+[Політика приватності](https://zionmessenger.org/privacy) · [Підтримка](https://zionmessenger.org/support#report)
 
-Include the affected client/build, a concise description, expected and observed behavior, and safe reproduction steps. Use non-sensitive test accounts and data. Public issues are appropriate for ordinary, non-security bugs.
+<a id="en"></a>
+## English
 
-Do not test other people's accounts, devices or infrastructure without permission. Please allow time for a fix before publishing sensitive vulnerability details.
+Reviewed 27 December 2026.
+
+### Report a vulnerability privately
+
+1. Email [zionpi@icloud.com](mailto:zionpi@icloud.com?subject=ZION%20security) with the subject **ZION security**. If GitHub offers **Report a vulnerability** on this repository’s [advisories page](https://github.com/nithzhizn-cpu/ZION/security/advisories), you can use that private form. Keep technical details out of public issues.
+2. Include the component, platform, OS version, ZION version and build number. Describe the impact, expected and observed behaviour, and safe reproduction steps using synthetic data.
+3. Omit passwords, private keys, pairing codes, tokens, chat content, raw logs and backups. Ordinary email operates outside ZION. Agree on a channel first if you have sensitive evidence.
+
+Use your own test devices and isolated environment or obtain explicit permission from the owner. Do not test other people’s accounts or live infrastructure without authorisation. Please coordinate disclosure to allow time to verify the report and prepare a fix.
+
+### Versions and scope
+
+This review covers iOS and macOS **5.18.0 (531)**, linked devices, UPL, message and call relays, the browser and the public website. For older builds, include the exact number and whether the issue persists on the latest version available to you. This scope makes no maintenance or response-time commitments.
+
+### Protection and limits
+
+- Compare fingerprints through an independent channel. Reverify unexpected key changes before sharing sensitive information. Nicknames and successful connections alone cannot establish identity.
+- The client checks packet authenticity, expiry and replay. Compatible sessions can negotiate X25519 and ML-KEM-512 hybrid key exchange. Check the active state in the chat security details. Calls use separate keys. A chat indicator cannot establish post-quantum protection for audio, web browsing or the entire protocol.
+- Hosting and network operators may observe metadata. Tor cannot guarantee anonymity. Apple services and local connections operate outside ZION’s Tor route. Automatic routing can use relays where settings permit.
+- Availability depends on connectivity, permissions and OS background limits. Directory entries and community posts have different visibility from private chats. A compromised endpoint, access to a linked Mac or a participant’s actions can expose content.
+- This repository omits the full application source. Internal testing cannot establish independent assurance. For high-risk situations, assess the specific build and its limits with an independent reviewer.
+
+[Privacy policy](https://zionmessenger.org/privacy#en) · [Support](https://zionmessenger.org/support#en-report) · [GitHub reporting guidance](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)

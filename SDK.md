@@ -47,6 +47,12 @@ There is no published price, warranty, availability promise or grant of commerci
 
 Begin with a **non-sensitive** inquiry through the [project repository issues](https://github.com/nithzhizn-cpu/ZION/issues), or the [project website](https://zionmessenger.org/) if it provides an appropriate contact. Include host platform, target user experience and offline use case. Do not post proprietary code, credentials, private identities, security vulnerabilities or commercial terms in a public issue.
 
-**Українською:** перший SDK-пілот — інтеграція коротких повідомлень у цивільний iOS-застосунок. Окремо погоджуються функції, ліцензія, тестування та підтримка. SDK ще не представлено як готовий до продажу.
+## Пропозиція SDK українською
 
-[Home](README.md) · [Demo](DEMO.md) · [Validation](VALIDATION.md) · [Security](SECURITY.md)
+Перший пілот передбачає обмін короткими робочими повідомленнями у цивільному застосунку iOS. Два авторизовані тестові пристрої мають передавати вигадані дані локальним маршрутом і відновлювати чергу без дублів. Інтерфейс має показувати очікування, підтверджену доставку або помилку. Приклад вище — псевдокод.
+
+Можливий формат — версійований XCFramework із пакетом Swift, демонстрацією, інструкцією інтеграції, переліком залежностей та умовами підтримки. Перед інтеграцією потрібно погодити платформи, перевірки та ліцензію. Оцінка, платний пілот, ліцензія для випуску та корпоративна інтеграція обговорюються окремо. Репозиторій не надає готового пакета чи комерційних прав.
+
+Для першого звернення вкажіть платформу, сценарій без інтернету та користь для користувача. Залишайте закритий код, угоди й дані користувачів поза публічними Issues. Про вразливості [пишіть приватно](SECURITY.md#uk).
+
+[Home](README.md) · [Demo](DEMO.md) · [Validation](VALIDATION.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md)

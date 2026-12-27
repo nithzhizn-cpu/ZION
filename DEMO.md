@@ -1,6 +1,6 @@
 # ZION Blackout · Demonstration guide
 
-**Status:** demonstration storyboard and reproducible acceptance procedure, not a recording or a verified Build 530 result. Actual public screenshots and recordings will be added after validation and a privacy review.
+This page describes a planned demonstration. For completed checks see [Validation](VALIDATION.md#en). Publish recordings only after reviewing them for private data.
 
 ## 90-second product walkthrough
 
@@ -40,6 +40,14 @@ This is the intended user experience. It is not a screenshot, test result, or pr
 - [ ] Record each test once with the date and result in [VALIDATION.md](VALIDATION.md).
 - [ ] Review original screenshots/video for accidental disclosure before publishing approved media.
 
-**Українською:** демо показує реальну доставку двома пристроями, чергу та відновлення зв’язку. Маршрут, місцева мережа, браузер і PQC перевіряються окремо. Реальний відеозапис та скриншоти ще не підтверджені для Build 530.
+## Демонстрація українською
 
-[Home](README.md) · [Validation](VALIDATION.md) · [SDK](SDK.md)
+1. На двох тестових iPhone підготуйте вигадані контакти. Запишіть версії ОС, номер збірки та умови перевірки.
+2. Вимкніть інтернет і залиште вибраний локальний канал. Покажіть, яким каналом пішло повідомлення, і звірте стан на обох пристроях.
+3. Тимчасово перервіть локальний зв’язок. Переконайтеся, що друге повідомлення чекає в черзі. Відновіть зв’язок і перевірте одноразове отримання та підтвердження.
+4. Перевіряйте Ghost Browser, Tor, Bluetooth, передачу через кілька пристроїв, роботу у фоні й гібридне узгодження окремо.
+5. Запишіть дату, результат і обмеження кожної перевірки. Перед публікацією приберіть адреси, імена, токени, ключі й персональні дані з кадрів.
+
+Це сценарій демонстрації. Фактично виконані перевірки наведено в [окремому звіті](VALIDATION.md#uk).
+
+[Home](README.md) · [Validation](VALIDATION.md) · [SDK](SDK.md) · [Privacy](PRIVACY.md)

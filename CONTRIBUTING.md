@@ -1,21 +1,17 @@
-# Feedback and collaboration
+# ZION Blackout · Участь / Contributing
 
-ZION Blackout welcomes constructive public technical feedback and proposals. This repository is a documentation showcase, not the complete application or implementation source.
+## Українською
 
-## Public feedback
+- **Звичайні помилки й пропозиції.** Перегляньте [Issues](https://github.com/nithzhizn-cpu/ZION/issues) перед створенням нової теми. Вкажіть версію, систему, очікувану та фактичну поведінку. Використовуйте вигадані дані.
+- **Вразливості й приватні дані.** [Повідомляйте про вразливості приватно](SECURITY.md#uk). Для запитів щодо власних даних дивіться [політику приватності](PRIVACY.md#uk). Не публікуйте ключі, коди прив’язки, журнали, скриншоти особистих чатів чи імена контактів.
+- **Співпраця.** Ознайомтеся з [проєктом SDK](SDK.md) і [демонстрацією](DEMO.md). Опишіть цивільний сценарій, платформу й очікувану користь. Не публікуйте закритий код чи умови договорів. Обговорення та приклади не надають комерційної ліцензії.
 
-Use [GitHub issues](https://github.com/nithzhizn-cpu/ZION/issues) for documentation improvements, feature discussion and non-sensitive reproducible failures. Include the affected client/build if known, OS, expected and observed behavior, and only sanitized evidence. Check existing issues before creating another.
+## English
 
-## Developer and business inquiries
+Use [Issues](https://github.com/nithzhizn-cpu/ZION/issues) for documentation improvements, feature discussion and ordinary bugs. Check existing issues first. Include the client build, OS, expected and observed behaviour. Use only sanitised test data.
 
-See the [SDK direction](SDK.md) and [demo scenarios](DEMO.md). A concise non-sensitive initial inquiry should describe the intended civilian host app, supported platform and desired user-visible benefit. Keep contracts, proprietary source and sensitive data off the public tracker.
+[Report suspected vulnerabilities privately](SECURITY.md#en). For personal data requests see [Privacy](PRIVACY.md#en). Keep keys, pairing codes, raw logs, contact names and screenshots of private chats out of public issues.
 
-## Security
-
-Use the [security policy](SECURITY.md) for vulnerability reporting. If a private disclosure channel is not available, avoid posting exploit details publicly and seek an approved private project contact first. Never provide private keys, tokens, credentials, personal data or sensitive infrastructure details.
-
-No contribution, issue or documentation example grants a commercial SDK license. Check applicable terms before using any separately distributed implementation.
-
-**Українською:** публічні питання й відгуки — через Issues; уразливості та конфіденційні матеріали не публікуємо. Для SDK — спочатку короткий опис сценарію інтеграції.
+For developer and business inquiries see the [SDK proposal](SDK.md) and [demo guide](DEMO.md). Describe the intended civilian host app, platform and user benefit. Keep contracts and proprietary code off public trackers. Contributions, discussions and examples confer no commercial SDK licence.
 
 [Home](README.md)

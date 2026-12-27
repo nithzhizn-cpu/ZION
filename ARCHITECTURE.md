@@ -1,8 +1,10 @@
 # ZION Blackout architecture · UPL
 
-Last reviewed: 26 December 2026.
+Reviewed 27 December 2026.
 
 ZION Blackout separates the user interface, identity and message protection from underlying delivery transports. UPL stands for Universal Packet Layer. This document is a high-level description of the design and documented development core, not a wire-format specification or independently validated security proof.
+
+[Українська](#uk) · [Privacy](PRIVACY.md)
 
 ## Layers
 
@@ -49,8 +51,21 @@ Private messages and files are designed around verified recipient identities and
 
 Ghost Browser is a separate client component for privacy-oriented web browsing. Tor transport for browsing and onion services is distinct from UPL message protection. A successful Tor connection is not evidence that all client or device traffic uses Tor; verify routing and fail-closed behavior for each supported release. The browser does not inherit PQC properties merely by sharing an application with the messenger.
 
-## Cryptographic development boundary
+## Client boundaries in 5.18.0 (531)
 
-The documented UPL core uses classical Curve25519 family primitives, HKDF-SHA256, AES-256-GCM and ratcheted keys. This is a design summary only. Algorithm selection alone does not establish security of the complete protocol. PQC is a separate, newer-client development area. The documented UPL core description does not establish which post-quantum algorithms or hybrid exchanges are enabled in a particular client release; validate them separately.
+The documented UPL design includes Curve25519-family keys, HKDF-SHA256, AES-256-GCM and ratcheted keys. Compatible chat sessions can negotiate a hybrid X25519 and ML-KEM-512 exchange for message packets. Support, active negotiation, ratchet state, attachment readiness and the ephemeral voice key are distinct states. A voice stream uses separate media keys. This description makes no independent audit or system-wide post-quantum claim.
 
-See [Security](SECURITY.md) and [Roadmap](ROADMAP.md).
+A linked Mac is an additional endpoint. The link can carry encrypted snapshots, updates, messages and attachments. Disconnecting a device can leave copies it previously saved. A call transfer exchanges control signals and negotiates new media keys.
+
+Onion Direct connects paired peers via Tor. Automatic mode can use permitted relays. Onion Only disables chat relays and can leave messages queued. Eligible automatic transfers up to 512 MiB can request missing encrypted file blocks over a permitted relay after the recipient receives the manifest via direct Wi-Fi. Larger direct transfers and nearby-only transfers wait for Wi-Fi.
+
+<a id="uk"></a>
+## Архітектура українською
+
+UPL відокремлює захист пакета від маршруту доставки. Клієнт перевіряє ключ контакту, захищає пакет і ставить його до зашифрованої черги. Доступність прямого Wi-Fi, Bluetooth, інтернет-реле або Onion Direct залежить від налаштувань і мережі. Отримувач перевіряє пакет перед обробкою та підтверджує отримання. Готовність каналу не підтверджує доставку.
+
+У 5.18.0 (531) сумісні чати підтримують гібридний обмін ключами X25519 і ML-KEM-512 для пакетів повідомлень. Стан сеансу, Double Ratchet, готовність вкладень та ключ голосу показано окремо. Ключі голосу узгоджуються окремо, зокрема під час перенесення виклику. Пов’язаний Mac — додаткова кінцева точка із доступом до синхронізованих даних. Від’єднання не забезпечує видалення всіх збережених копій.
+
+Після отримання маніфесту через прямий Wi-Fi сумісні автоматичні передачі до 512 МіБ можуть запросити відсутні зашифровані блоки через дозволене реле. Більші прямі передачі й режим «Лише поруч» очікують Wi-Fi. Onion Only вимикає реле чатів. Окремо перевіряйте маршрути браузера, Onion Direct і доставки повідомлень. Публічні записи каталогу й публікації для спільноти відрізняються від приватних чатів за видимістю.
+
+[Безпека / Security](SECURITY.md) · [Приватність / Privacy](PRIVACY.md) · [Перевірки / Validation](VALIDATION.md)

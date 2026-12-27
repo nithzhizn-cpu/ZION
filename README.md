@@ -1,110 +1,83 @@
 # ZION Blackout
 
-**Universal Packet Layer (UPL) · Messenger · Ghost Browser**
+**Приватні чати та дзвінки на iPhone і Mac · Private messaging and calls on iPhone and Mac**
 
-**Private communication. Even when connectivity is limited.**
+[Українською](#uk) · [English](#en) · [Сайт / Website](https://zionmessenger.org/) · [Безпека / Security](SECURITY.md) · [Приватність / Privacy](PRIVACY.md) · [Підтримка / Support](https://zionmessenger.org/support)
 
-[![Status](https://img.shields.io/badge/status-development%20alpha-orange)](ROADMAP.md)
-[![Protocol](https://img.shields.io/badge/protocol-UPL-blue)](ARCHITECTURE.md)
-[![Security](https://img.shields.io/badge/security-verify%20keys-success)](SECURITY.md)
-[![Website](https://img.shields.io/badge/website-zionmessenger.org-111827)](https://zionmessenger.org/)
+<a id="uk"></a>
+## Українською
 
-| [Project website](https://zionmessenger.org/) | [Architecture](ARCHITECTURE.md) | [Demo](DEMO.md) | [SDK](SDK.md) |
-|---|---|---|---|
-| [Verification](VALIDATION.md) | [Roadmap](ROADMAP.md) | [Security](SECURITY.md) | [Changelog](CHANGELOG.md) |
+ZION Blackout — український проєкт приватного зв’язку. Пристрій створює ключ ідентичності. Для початку спілкування номер телефону та пошта не потрібні. Перевірте ключ співрозмовника через окремий довірений канал. Нік у каталозі є публічним і добровільним.
 
-> Trust no server. Verify keys. Own your identity.
+Цей репозиторій містить публічну документацію й вибрані матеріали проєкту. Повного коду застосунку та реалізації UPL у цьому репозиторії немає. Опис функцій стосується розробки **5.18.0 (531)**. Доступність залежить від конкретної збірки й платформи.
 
-ZION Blackout is a Ukrainian-developed privacy-focused communication project. **ZION UPL (Universal Packet Layer)** is its transport-independent packet layer, designed to move authenticated, encrypted messages between verified contacts over available network paths without changing the underlying message format.
+### Як проходить повідомлення
 
-The project began with a web interface and a Linux-first local-agent concept. Its current direction includes native mobile communication, resilient delivery and a shared core for multiple platforms.
+UPL (Universal Packet Layer) захищає пакет для перевіреного контакту. Застосунок ставить його в чергу й вибирає дозволений маршрут. Отримувач перевіряє пакет і надсилає підтвердження. Рядок маршруту показує шлях передачі. За станом доставки стежте в самому чаті.
 
-## What makes ZION Blackout different
-
-- **Identity under user control:** cryptographic identities and contact verification rather than trusting a display name alone.
-- **Transport-independent communication:** one packet model for online relays, nearby Wi-Fi and Bluetooth, with local-network and mesh-oriented development.
-- **Resilient delivery:** encrypted queues, delivery receipts, retry and transfer recovery when connectivity returns.
-- **Local-first privacy:** encryption of private message payloads and protected local storage, with clear boundaries between private conversations and public channels.
-- **Crypto agility:** a design intended to support cryptographic upgrades, including post-quantum cryptography (PQC).
-
-## Development status · December 2026
-
-The following describes the development implementation and roadmap, not a claim that every feature is available in every released client.
-
-| Area | Status |
+| Сценарій | Що варто знати |
 |---|---|
-| UPL packet format, signatures and authenticated encryption | Implemented in the development core |
-| Contact verification, encrypted local history and outbound queues | Implemented in the development core |
-| Messages, files, documents and delivery receipts | Implemented packet types; end-to-end client testing continues |
-| Server relay and nearby Wi-Fi/Bluetooth transports | Development adapters; physical-device and background behavior require validation |
-| Mesh, alternative paths and packet recovery | Experimental development; multi-hop reliability requires broader testing |
-| iOS client | Native application development and testing |
-| Project website | [Project landing page](https://zionmessenger.org/); web chat is closed |
-| Desktop and Android | Earlier desktop/local-agent work and cross-platform development; platform parity is not yet established |
-| Groups, rooms, Blackout, nearby sharing and collaboration features | Client development tracks; availability varies by build |
-| Ghost Browser and onion browsing | Tor-oriented browser development; routing and .onion access require platform- and build-specific validation |
-| Post-quantum cryptography (PQC) | Reported in newer client development; algorithms, enabled exchanges and coverage require build-specific verification. The documented UPL core uses classical cryptographic primitives |
+| Поруч | Прямий Wi-Fi та Bluetooth залежать від дозволів, відстані й фонових обмежень. Передача через кілька пристроїв потребує окремої перевірки. |
+| На відстані | Інтернет-реле тимчасово зберігає зашифровані конверти. Спарені контакти можуть використовувати Onion Direct. Режим Onion Only вимикає реле чатів. |
+| Втрата Wi-Fi | Сумісні передачі до 512 МіБ можуть продовжитися через реле, якщо маршрут дозволено. Це може витрачати мобільні дані. |
+| Пов’язаний Mac | Дозволена синхронізація передає дані між пристроями. Перевіряйте список у «Пов’язаних пристроях». |
+| Дзвінки | Голос використовує окремі ключі. Перенесення дзвінка потребує сумісних пристроїв і підтвердженої прив’язки. |
+| Ghost Browser | Перевірка маршруту Tor стосується конкретного з’єднання. Локальний зв’язок і служби Apple працюють поза Tor. |
 
-## How UPL fits together
+### Що перевіряти у «Паспорті захисту»
+
+Сумісні сеанси підтримують гібридний обмін ключами X25519 і ML-KEM-512 для пакетів повідомлень. Перевірте, чи активний цей обмін у конкретному сеансі. Окремо показано стан Double Ratchet, готовність ключів вкладень та узгодження тимчасового ключа голосу. Гібридний статус чату не поширюється на голос, браузер чи весь пристрій.
+
+Шифрування захищає вміст. Час, розмір і напрямок трафіку можуть розкривати метадані. Доступ до розблокованого пристрою або збереженої одержувачем копії теж має значення. Проєкт не заявляє про повну анонімність чи незалежну сертифікацію.
+
+[Політика приватності](https://zionmessenger.org/privacy) · [Видалення даних](https://zionmessenger.org/privacy#rights) · [Приватне повідомлення про вразливість](SECURITY.md#uk) · [Перевірки 531](VALIDATION.md#uk)
+
+<a id="en"></a>
+## English
+
+ZION Blackout is a Ukrainian communication project for iPhone and Mac. Your device creates your identity key. You can start without a phone number or email address. Verify a contact’s key through a separate trusted channel. A directory nickname is public and optional.
+
+This repository publishes project documentation and selected materials. It does not include the complete messenger or UPL implementation. The feature descriptions refer to **5.18.0 (531)** development. Availability varies by build and platform.
+
+### How messages travel
+
+UPL (Universal Packet Layer) protects a packet for a verified contact. The app queues it, chooses a permitted route and waits for the recipient to validate it and acknowledge receipt. Check the chat for delivery status. A route indicator alone cannot confirm receipt.
+
+| Scenario | What to know |
+|---|---|
+| Nearby | Direct Wi-Fi and Bluetooth depend on permissions, range and OS background rules. Multi-hop delivery needs separate validation. |
+| Remote | Internet relays temporarily queue encrypted envelopes. Paired contacts can use Onion Direct. Onion Only disables chat relays. |
+| Losing Wi-Fi | Eligible transfers up to 512 MiB can resume over a permitted relay. Mobile data charges may apply. |
+| Linked Mac | Authorised sync transfers data between devices. Review the Linked Devices list regularly. |
+| Calls | Voice uses separate keys. Moving a call requires compatible devices and a verified link. |
+| Ghost Browser | A Tor route check covers a specific connection. Nearby traffic and Apple services run outside Tor. |
+
+### What to check in the chat security details
+
+Compatible sessions support X25519 and ML-KEM-512 hybrid key exchange for message packets. Check whether it is active in the current session. The app reports Double Ratchet status, attachment key readiness and the ephemeral voice key separately. Hybrid chat status does not apply to voice, web browsing or the whole device.
+
+Encryption protects content. Traffic timing, size and direction can expose metadata. An unlocked device or a recipient’s saved copy can also expose content. We make no claim of complete anonymity or independent certification.
+
+[Privacy policy](https://zionmessenger.org/privacy#en) · [Delete data](https://zionmessenger.org/privacy#en-rights) · [Report privately](SECURITY.md#en) · [Build 531 checks](VALIDATION.md#en) · [Support](https://zionmessenger.org/support#en)
+
+## UPL · Схема доставки / Delivery flow
 
 ```mermaid
 flowchart LR
-  A[ZION Blackout client] --> B[Identity and verified contacts]
-  B --> C[UPL message protection]
-  C --> D[Encrypted delivery queue]
-  D --> E{Available transport}
-  E --> F[Relay]
-  E --> G[Nearby Wi-Fi]
-  E --> H[Bluetooth / local transport]
-  F --> I[Recipient UPL]
-  G --> I
-  H --> I
-  I --> J[Verified recipient client]
+ A[Verified contact] --> B[Protect packet]
+ B --> C[Encrypted queue]
+ C --> D{Permitted route}
+ D --> E[Internet relay]
+ D --> F[Direct Wi-Fi or Bluetooth]
+ D --> G[Onion Direct]
+ E --> H[Recipient validates packet]
+ F --> H
+ G --> H
+ H --> I[Receipt]
 ```
 
-The diagram is a conceptual architecture, not a promise that all paths interoperate today. Sending without internet requires a working local connection or a suitable relay path; it is not guaranteed in all conditions.
+## Документація / Documentation
 
-## Ghost Browser and Tor
+[Архітектура / Architecture](ARCHITECTURE.md) · [Демонстрація / Demo](DEMO.md) · [SDK](SDK.md) · [Перевірки / Validation](VALIDATION.md) · [План / Roadmap](ROADMAP.md) · [Участь / Contributing](CONTRIBUTING.md) · [Зміни / Changelog](CHANGELOG.md)
 
-Ghost Browser is the project’s privacy-oriented browsing component. Its Tor integration is intended to separate browsing routes from ordinary direct networking and support onion services where the client and Tor connection permit. Tor routing, successful .onion access and end-to-end message encryption are distinct properties. This description does not establish full-device routing or parity with Tor Browser.
-
-## Security and transparency
-
-ZION UPL's documented development core uses Curve25519-based identity and key agreement, authenticated encryption and replay/expiry protections. It is not a certified, independently audited or fully post-quantum protocol. PQC is a separate cryptographic development area; claims about hybrid key exchange or post-quantum signatures must be validated for the specific build. PQC messaging does not by itself make Tor browsing post-quantum secure.
-
-Public broadcast channels are not equivalent to private end-to-end encrypted chats. Relays and network providers may observe connection metadata. See [SECURITY.md](SECURITY.md) for the threat model and reporting guidance.
-
-## Explore the project
-
-| For | Start here |
-|---|---|
-| Users and prospective partners | [Demonstration guide](DEMO.md): what the offline and reconnection experience is intended to show |
-| Developers | [UPL SDK direction](SDK.md): proposed integration contract and a first iOS pilot |
-| Technical reviewers | [Verification matrix](VALIDATION.md): release-specific evidence and acceptance criteria |
-| Contributors | [Feedback and collaboration](CONTRIBUTING.md): non-sensitive feedback and private security reporting |
-
-Build 530 has not yet been verified for the public evidence pack. No release-specific test results, media, SDK artifact or security certification are implied by this documentation.
-
-## Documentation and contributions
-
-- [Architecture and packet lifecycle](ARCHITECTURE.md)
-- [Development roadmap and validation](ROADMAP.md)
-- [Security boundaries and responsible disclosure](SECURITY.md)
-- [Public documentation changes](CHANGELOG.md)
-- [Developer and business inquiries](CONTRIBUTING.md)
-
-This public repository contains project documentation and selected public materials. It is not a complete distribution of the messenger application or the UPL implementation. Review license terms for separately distributed code before reuse.
-
-Constructive feedback, reproducible bug reports and protocol review are welcome. Please use [Issues](https://github.com/nithzhizn-cpu/ZION/issues) for non-sensitive feedback, and the security policy for vulnerabilities.
-
----
-
-### Українською
-
-**ZION Blackout — проєкт приватної комунікації на основі універсального транспортного рівня ZION UPL.** Мета проєкту — захищені повідомлення з локальним керуванням ідентичністю, передаванням через доступні маршрути та відновленням доставки після втрати з'єднання.
-
-До напрямів розвитку входять Ghost Browser, маршрутизація через Tor (.onion) та постквантова криптографія (PQC). Проєкт перебуває в активній розробці. Підтримка Bluetooth, багатохопової mesh-мережі, фонової доставки та постквантового захисту потребує окремої перевірки для кожної версії. Публічний репозиторій описує архітектуру та напрям розвитку, а не поширює повний вихідний код застосунку.
-
-**ZION Blackout · Private by design. Verify keys.**
-
-[Сценарій демо](DEMO.md) · [Матриця перевірок](VALIDATION.md) · [SDK і партнерство](SDK.md) · [Журнал змін](CHANGELOG.md)
+[Issues](https://github.com/nithzhizn-cpu/ZION/issues) — лише для публічних пропозицій і звичайних помилок. Use public issues only for non-sensitive feedback and ordinary bugs. See [SECURITY.md](SECURITY.md) for private reporting.
